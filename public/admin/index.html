@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Edit your site</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+<main class="ad">
+  <h1 class="sr-only">Edit your site</h1>
+  <p id="v-loading" class="center" role="status">Loading…</p>
+
+  <section id="v-off" class="card narrow" hidden>
+    <h2>The editor is not switched on yet</h2>
+    <p>Whoever set up this site still needs to finish one step (the editor password in Cloudflare). If that is you, see the setup guide. If not, contact the people who built your site.</p>
+  </section>
+
+  <section id="v-login" class="card narrow" hidden>
+    <h2>Sign in to edit your site</h2>
+    <form id="login-form">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <p id="login-msg" class="msg" role="alert"></p>
+      <button class="btn primary wide" type="submit">Sign in</button>
+    </form>
+    <p class="hint">Forgot your password? Contact the people who built your site and they will set a new one.</p>
+  </section>
+
+  <section id="v-edit" hidden>
+    <header class="bar">
+      <div class="bar-t"><b id="site-name">Your site</b><span id="status" role="status">All changes saved</span></div>
+      <div class="bar-b">
+        <a class="btn" href="/" target="_blank" rel="noopener">View site</a>
+        <button class="btn primary" id="save" type="button" disabled>Save</button>
+      </div>
+    </header>
+    <p class="intro">Open a folder, change what you like, then press <b>Save</b>. Your changes show on your site straight away. Made a mistake? <b>Earlier versions</b> at the bottom puts any earlier save back.</p>
+    <div id="folders"></div>
+    <p class="foot"><button class="btn" id="signout" type="button">Sign out on this device</button></p>
+  </section>
+</main>
+</body>
+</html>
